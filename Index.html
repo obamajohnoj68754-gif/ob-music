@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OB MUSIC | Official Music Hub</title>
+<style>
+:root {
+  --gold: #d6ad60;
+  --bg: #090909;
+  --panel: #151515;
+  --muted: #999;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #292929;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--gold); }
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+.hero {
+  padding: 75px 7%;
+  background:
+    linear-gradient(90deg, #090909 15%, #090909cc 65%, #09090977),
+    radial-gradient(circle at 80% 30%, #72501e, #17110a 50%, #090909 80%);
+  min-height: 330px;
+}
+.hero small {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+.hero h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  margin: 18px 0 10px;
+}
+.hero h1 span { color: var(--gold); }
+.hero p { color: #bbb; max-width: 450px; line-height: 1.7; }
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-weight: bold;
+}
+.gold {
+  background: var(--gold);
+  color: #111;
+}
+main { padding: 35px 7% 150px; }
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.section-title h2 { font-size: 25px; }
+input[type="search"] {
+  background: #171717;
+  border: 1px solid #333;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  width: min(260px, 100%);
+}
+.upload {
+  background: var(--panel);
+  border: 1px dashed #6b542f;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0 30px;
+}
+.upload p { color: var(--muted); font-size: 13px; }
+#fileInput { display: none; }
+.song-list { display: grid; gap: 10px; }
+.song {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--panel);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #242424;
+}
+.cover {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #59421d, #17110a);
+  font-size: 24px;
+}
+.song-info { flex: 1; min-width: 0; }
+.song-info strong { display: block; }
+.song-info small { color: var(--muted); }
+.song button {
+  background: #292929;
+  color: var(--gold);
+  padding: 10px 14px;
+}
+.song.active { border-color: var(--gold); }
+.empty {
+  color: var(--muted);
+  padding: 30px;
+  text-align: center;
+  border: 1px dashed #333;
+  border-radius: 10px;
+}
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #171717;
+  border-top: 1px solid #393027;
+  padding: 15px 7%;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.now-playing strong { display: block; }
+.now-playing small { color: var(--muted); }
+.controls { text-align: center; }
+.controls button {
+  background: none;
+  color: white;
+  font-size: 20px;
+  padding: 5px 12px;
+}
+.controls .main-play {
+  background: var(--gold);
+  color: black;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+}
+#progress {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.volume { text-align: right; }
+.volume input { width: 90px; accent-color: var(--gold); }
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px;
+  border-top: 1px solid #222;
+  font-size: 13px;
+}
+@media(max-width:650px) {
+  header { padding: 18px 5%; }
+  header a { margin-left: 9px; font-size: 12px; }
+  main { padding: 25px 5% 160px; }
+  .hero { padding: 55px 5%; }
+  .player {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px 5%;
+  }
+  .controls { grid-column: 1 / -1; grid-row: 2; }
+  .volume { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">OB <span>MUSIC</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#music">Music</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <small>THE OFFICIAL MUSIC EXPERIENCE</small>
+  <h1>FEEL THE <span>MUSIC.</span></h1>
+  <p>Welcome to OB MUSIC. Discover new sounds, enjoy your favourite tracks and experience music in style.</p>
+  <button class="gold" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+    EXPLORE MUSIC
+  </button>
+</section>
+
+<main id="music">
+  <div class="section-title">
+    <h2>Music Library</h2>
+    <input type="search" id="search" placeholder="Search your music...">
+  </div>
+
+  <div class="upload">
+    <h3>＋ Add your music</h3>
+    <p>Choose audio files from your device to add them to your library.</p>
+    <label for="fileInput" class="gold" style="display:inline-block;padding:13px 20px;border-radius:7px;cursor:pointer;font-weight:bold">
+      UPLOAD SONGS
+    </label>
+    <input id="fileInput" type="file" accept="audio/*" multiple>
+  </div>
+
+  <div class="song-list" id="songList">
+    <div class="empty" id="empty">
+      Your music library is waiting.<br>
+      Upload your first song to start listening.
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 OB MUSIC. ALL RIGHTS RESERVED.
+</footer>
+
+<div class="player">
+  <div class="now-playing">
+    <strong id="currentTitle">No song selected</strong>
+    <small id="currentArtist">OB MUSIC</small>
+  </div>
+
+  <div class="controls">
+    <button onclick="previousSong()" title="Previous">⏮</button>
+    <button class="main-play" id="playBtn" onclick="togglePlay()">▶</button>
+    <button onclick="nextSong()" title="Next">⏭</button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <small id="currentTime">0:00</small>
+      <input type="range" id="progress" min="0" max="100" value="0">
+      <small id="duration">0:00</small>
+    </div>
+  </div>
+
+  <div class="volume">
+    <span>🔊</span>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+  </div>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const songList = document.getElementById("songList");
+const fileInput = document.getElementById("fileInput");
+const search = document.getElementById("search");
+const playBtn = document.getElementById("playBtn");
+
+let songs = [];
+let currentIndex = -1;
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return mins + ":" + String(secs).padStart(2, "0");
+}
+
+function renderSongs(filter = "") {
+  songList.innerHTML = "";
+
+  const filtered = songs
+    .map((song, index) => ({ song, index }))
+    .filter(item => item.song.name.toLowerCase().includes(filter.toLowerCase()));
+
+  if (!filtered.length) {
+    songList.innerHTML =
+      '<div class="empty">No songs found. Upload some music!</div>';
+    return;
+  }
+
+  filtered.forEach(({ song, index }) => {
+    const item = document.createElement("div");
+    item.className = "song" + (index === currentIndex ? " active" : "");
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+    cover.textContent = "♪";
+
+    const info = document.createElement("div");
+    info.className = "song-info";
+
+    const title = document.createElement("strong");
+    title.textContent = song.name;
+
+    const artist = document.createElement("small");
+    artist.textContent = "OB MUSIC";
+
+    info.append(title, artist);
+
+    const button = document.createElement("button");
+    button.textContent = index === currentIndex && !audio.paused ? "❚❚" : "▶";
+    button.onclick = () => playSong(index);
+
+    item.append(cover, info, button);
+    songList.appendChild(item);
+  });
+}
+
+fileInput.addEventListener("change", event => {
+  const files = Array.from(event.target.files);
+
+  files.forEach(file => {
+    if (!file.type.startsWith("audio/")) return;
+
+    songs.push({
+      name: file.name.replace(/\.[^/.]+$/, ""),
+      url: URL.createObjectURL(file)
+    });
+  });
+
+  renderSongs(search.value);
+  fileInput.value = "";
+});
+
+function playSong(index) {
+  if (index < 0 || index >= songs.length) return;
+
+  currentIndex = index;
+  audio.src = songs[index].url;
+  audio.play().catch(() => {
+    document.getElementById("currentTitle").textContent = "Press play to listen";
+  });
+
+  document.getElementById("currentTitle").textContent = songs[index].name;
+  document.getElementById("currentArtist").textContent = "OB MUSIC";
+  playBtn.textContent = "❚❚";
+  renderSongs(search.value);
+}
+
+function togglePlay() {
+  if (currentIndex === -1) {
+    if (songs.length) playSong(0);
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play();
+    playBtn.textContent = "❚❚";
+  } else {
+    audio.pause();
+    playBtn.textContent = "▶";
+  }
+}
+
+function nextSong() {
+  if (songs.length) playSong((currentIndex + 1) % songs.length);
+}
+
+function previousSong() {
+  if (songs.length) playSong((currentIndex - 1 + songs.length) % songs.length);
+}
+
+audio.addEventListener("ended", nextSong);
+
+audio.addEventListener("play", () => {
+  playBtn.textContent = "❚❚";
+  renderSongs(search.value);
+});
+
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "▶";
+  renderSongs(search.value);
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  document.getElementById("duration").textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+  const progress = document.getElementById("progress");
+  progress.value = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  document.getElementById("currentTime").textContent = formatTime(audio.currentTime);
+});
+
+document.getElementById("progress").addEventListener("input", event => {
+  if (audio.duration) {
+    audio.currentTime = (event.target.value / 100) * audio.duration;
+  }
+});
+
+document.getElementById("volume").addEventListener("input", event => {
+  audio.volume = Number(event.target.value);
+});
+
+search.addEventListener("input", () => renderSongs(search.value));
+audio.volume = 0.8;
+</script>
+</body>
+</html>
